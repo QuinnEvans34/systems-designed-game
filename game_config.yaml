@@ -196,8 +196,8 @@ milker:
   break_chance: 0.05       # chance to break when you press MILK (0.05 = 5%)
   worn_break_chance: 0.2   # chance under slow_below. At 0 condition it always breaks.
   repair_cost: 15          # coins to call the Hard Hat Cat
-  repair_seconds: 20       # how long the repair takes. Restores condition to 100.
-  free_repair_seconds: 60  # if you can't afford it, the cat fixes it for free but this slowly (no soft-lock)
+  repair_seconds: 10       # how long a paid repair takes. Restores condition to 100.
+  free_repair_seconds: 15  # how long a free repair takes when you are short on coins
 
 # ---------------------------------------------------------------------
 #  Time

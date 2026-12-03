@@ -157,8 +157,8 @@ window.MOO_CONFIG = {
     "break_chance": 0.05,
     "worn_break_chance": 0.2,
     "repair_cost": 15,
-    "repair_seconds": 20,
-    "free_repair_seconds": 60
+    "repair_seconds": 10,
+    "free_repair_seconds": 15
   },
   "time": {
     "offline_hours": 4

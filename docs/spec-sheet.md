@@ -172,7 +172,8 @@ After play-testing Ted's first build, the team decided on two changes. Both are 
 | Wear per milking | −10% |
 | Slow-down below 50% condition | Milking takes 2× as long |
 | Breakdown chance per milking | 5% at 50% condition or above, 20% below 50%, always at 0% |
-| Repair by the Hard Hat Cat | 15 coins, takes 20 seconds, restores 100% |
+| Repair by the Hard Hat Cat | 15 coins, takes 10 seconds, restores 100% |
+| Repair when short on coins | Free, takes 15 seconds, restores 100% |
 
 This adds a balancing loop (more milking → more wear → slower milking and repair costs), a delay (the repair time), and the game's randomness (breakdowns can happen at any milking, more often as the machine wears down). It came from our iceberg analysis: money was too easy to earn, because the ship had a reinforcing loop with nothing pushing back.
 

@@ -40,9 +40,9 @@ The Moo-Matic milker wears out, which adds a balancing loop to milking and the g
 - The milker starts at **100%** condition. Each finished milking takes **10%** (`milker.wear_per_milking`).
 - Under **50%** (`slow_below`), milking takes **2×** as long (`slow_multiplier`).
 - Each time you press MILK, the milker may **break**: **5%** chance at 50% or above (`break_chance`), **20%** under 50% (`worn_break_chance`), always at 0%. A breakdown doesn't milk the cow.
-- A broken milker can't milk until it's repaired. Press **Call Hard Hat Cat** on the ship (or **R**): it costs **15 coins** (`repair_cost`), takes **20 seconds** (`repair_seconds`), and restores the milker to 100%.
+- A broken milker can't milk until it's repaired. Press **Call Hard Hat Cat** on the ship (or **R**). The repair costs **15 coins** (`repair_cost`), takes **10 seconds** (`repair_seconds`), and restores the milker to 100%.
 - You can also repair early, before it breaks, as long as it's below 100%.
-- **Short on coins?** The cat still comes: the repair is free but takes **60 seconds** (`free_repair_seconds`). A broken milker can never leave you stuck.
+- **Short on coins?** The cat repairs the milker for free in **15 seconds** (`free_repair_seconds`).
 - Breakdowns use the save's own random numbers, so a restored backup plays out the same way.
 
 ## Best result
@@ -57,7 +57,7 @@ The Moo-Matic milker wears out, which adds a balancing loop to milking and the g
 | Does milk spoil? | No. The ship's bottle capacity is the only limit. |
 | What happens at 5,000 coins? | You win. Keep playing, or start a new game to beat your best. |
 | Can I repair before the milker breaks? | Yes, any time it's below 100%. |
-| What if I can't afford a repair? | The Hard Hat Cat fixes it for free, but it takes 60 seconds instead of 20. |
+| What if I can't afford a repair? | The Hard Hat Cat fixes it for free in 15 seconds. |
 | Why does the beam warn me I'll be caught? | Your next beam would push suspicion past 100. Wait for it to cool, or buy stealth. |
 
 ## Balance simulation

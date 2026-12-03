@@ -61,17 +61,23 @@ const KEY = 'moo-ving-v3', BEST = 'moo-ving-best';
     assert.equal(s.scene, 'market'); assert.equal(s.ship.length, 0); assert.ok(s.suspicion > 45 && s.suspicion <= 50, 'suspicion drops to 50 after getting away');
     await page.getByRole('button', { name: 'Back to work' }).click();
 
-    // 2. Free, slow repair when broke.
+    // 2. Repairs are free when short on coins and faster when paid.
     await fixture((s, G) => { s.coins = 0; s.milker.condition = 0; s.milker.broken = true; s.scene = 'ship'; });
-    assert.match(await page.locator('#repair-label').textContent(), /Free repair · 60s/);
+    assert.match(await page.locator('#repair-label').textContent(), /Free repair · 15s/);
     await shot('free-repair');
     await page.locator('#repair-button').click({ force: true }); // it pulses while broken
     await page.waitForTimeout(300);
     s = await saved();
-    assert.ok(s.milker.repairUntil - s.time > 55, 'free repair takes about 60 seconds');
+    const freeRepairLeft = s.milker.repairUntil - s.time;
+    assert.ok(freeRepairLeft > 13 && freeRepairLeft <= 15, 'free repair takes 15 seconds');
     assert.equal(s.coins, 0);
     await fixture((s, G) => { s.coins = 40; s.milker.condition = 30; s.scene = 'ship'; });
     assert.match(await page.locator('#repair-label').textContent(), /Call Hard Hat Cat · 15/);
+    await page.locator('#repair-button').click();
+    s = await saved();
+    const paidRepairLeft = s.milker.repairUntil - s.time;
+    assert.ok(paidRepairLeft > 8 && paidRepairLeft <= 10, 'paid repair takes 10 seconds');
+    assert.equal(s.coins, 25, 'paid repair costs 15 coins');
 
     // 3. Win, record the best, then see it on the welcome and Continue screens.
     const winRun = async visits => {
@@ -104,10 +110,10 @@ const KEY = 'moo-ving-v3', BEST = 'moo-ving-best';
     await page.locator('[data-action="start"]').first().click();
     await page.locator('[data-action="menu"]').click();
     const guide = await dialogText();
-    assert.match(guide, /farmers catch you/); assert.match(guide, /free, but takes 60s/); assert.match(guide, /Rule questions/);
+    assert.match(guide, /farmers catch you/); assert.match(guide, /repair takes 10s/); assert.match(guide, /free, but takes 15s/); assert.match(guide, /Rule questions/);
     await shot('field-guide');
 
     assert.deepEqual(errors, [], 'no page errors');
-    console.log(`Game Day browser checks passed: caught warning and BUSTED screen, cows home and milk lost, free 60s repair when broke, paid repair label, best on win/Continue/welcome screens, field guide rule questions.`);
+    console.log('Game Day browser checks passed: caught warning and BUSTED screen, cows home and milk lost, free 15s and paid 10s repairs, best on win/Continue/welcome screens, field guide rule questions.');
   } finally { await browser.close(); }
 })().catch(e => { console.error(e); process.exit(1); });
